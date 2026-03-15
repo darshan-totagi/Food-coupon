@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Coupon Scanner</title>
+<style>
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-align:center;
+margin: 0;
+padding: 20px;
+background-color: #f4f4f9;
+}
+.container {
+max-width: 400px;
+margin: 50px auto;
+padding: 20px;
+background: white;
+border-radius: 10px;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+h1 {
+color: #333;
+font-size: 24px;
+}
+input{
+padding: 15px;
+font-size: 18px;
+width: 100%;
+box-sizing: border-box;
+border: 1px solid #ddd;
+border-radius: 5px;
+margin-bottom: 15px;
+}
+button{
+padding: 15px;
+font-size: 18px;
+width: 100%;
+background-color: #4CAF50;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+button:hover {
+background-color: #45a049;
+}
+.result-box {
+margin-top: 30px;
+padding: 20px;
+border-radius: 10px;
+font-size: 40px;
+font-weight: bold;
+}
+.status-1 { color: #2196F3; background: #e3f2fd; }
+.status-2 { color: #FF9800; background: #fff3e0; }
+.status-done { color: #F44336; background: #ffebee; }
+.status-invalid { color: #9E9E9E; background: #f5f5f5; font-size: 24px; }
+.dinner-buttons {
+display: flex;
+gap: 10px;
+margin-top: 15px;
+}
+.btn-1 { background-color: #2196F3 !important; }
+.btn-2 { background-color: #FF9800 !important; }
+.btn-1:hover { background-color: #1976D2 !important; }
+.btn-2:hover { background-color: #F57C00 !important; }
+.id-display {
+font-size: 20px;
+font-weight: bold;
+margin-bottom: 10px;
+color: #333;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🍽 Food Coupon Scanner</h1>
+
+{% if student_id %}
+<div class="id-display">Scanning: {{ student_id }}</div>
+<form method="POST">
+<input type="hidden" name="qr" value="{{ student_id }}">
+<div class="dinner-buttons">
+<button type="submit" name="dinner_num" value="1" class="btn-1">1st Dinner</button>
+<button type="submit" name="dinner_num" value="2" class="btn-2">2nd Dinner</button>
+</div>
+<a href="{{ url_for('index') }}" style="display:block; margin-top:15px; color:#666;">Cancel</a>
+</form>
+{% else %}
+<form method="POST">
+<input type="text" name="qr" placeholder="Scan QR Code" autofocus required autocomplete="off">
+<button type="submit">Submit</button>
+</form>
+{% endif %}
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% set msg = messages[0] %}
+    <div class="result-box 
+      {% if '1st' in msg %}status-1
+      {% elif '2nd' in msg %}status-2
+      {% elif 'done' in msg %}status-done
+      {% else %}status-invalid{% endif %}">
+      {{ msg }}
+    </div>
+    <script>
+      // Automatically focus the input again for next scan
+      setTimeout(() => {
+          document.getElementsByName('qr')[0].focus();
+      }, 500);
+    </script>
+  {% endif %}
+{% endwith %}
+</div>
+
+</body>
+</html>

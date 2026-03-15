@@ -1,0 +1,7 @@
+
+flask
+pandas
+qrcode
+pillow
+gunicorn
+python-dotenv
