@@ -9,17 +9,9 @@ num_students = 1500
 
 # Automatically find the local IP address
 def get_ip():
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        s.connect(('8.8.8.8', 80))
-        ip = s.getsockname()[0]
-    except Exception:
-        ip = '127.0.0.1'
-    finally:
-        s.close()
-    return ip
+    return "food-coupon-uc5t.onrender.com"
 
-base_url = f"http://{get_ip()}:5000"
+base_url = f"https://{get_ip()}"
 
 data = []
 
